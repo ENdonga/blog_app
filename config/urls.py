@@ -29,8 +29,10 @@ urlpatterns = [
     path('blogs/<slug:slug>/', BlogsView.blogs, name='blogs'),
     # search endpoint
     path('blogs/search', BlogsView.search, name='search'),
-    # register
+    # register & login
     path('register/', views.register, name='register'),
+    path('login/', views.login, name='login'),
+    path('logout/', views.logout, name='logout'),
 ]
 
 if settings.DEBUG:
