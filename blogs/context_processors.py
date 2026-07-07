@@ -1,3 +1,4 @@
+from social_links.models import SocialLink
 from .models import Category
 
 
@@ -7,18 +8,5 @@ def get_categories(request):
 
 
 def get_social_links(request):
-    social_links = [
-        {
-            'name': 'GitHub',
-            'url': 'https://www.github.com/',
-        },
-        {
-            'name': 'Twitter',
-            'url': 'https://twitter.com/',
-        },
-        {
-            'name': 'YouTube',
-            'url': 'https://www.youtube.com/',
-        }
-    ]
+    social_links = SocialLink.objects.all()
     return dict(social_links=social_links)
